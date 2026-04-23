@@ -1,8 +1,5 @@
 # CopMap Operations Backend
 
-> **Backend Engineering Screening Task** — Police Patrolling & Bandobast/Nakabandi Operations Management System
-
----
 
 ## Problem Understanding
 
@@ -341,19 +338,19 @@ POST /api/alerts
 ## Trade-offs
 
 ### Implemented
-- ✅ Full JWT auth with refresh token rotation
-- ✅ Role-based access control (4 roles)
-- ✅ Patrol module with waypoints and geofence check-in
-- ✅ Operation module (Bandobast + Nakabandi unified)
-- ✅ Live GPS tracking (HTTP ping → Redis cache)
-- ✅ WebSocket live location broadcast (5s interval)
-- ✅ Real-time alert push via WebSocket
-- ✅ PDF reports (iText 8)
-- ✅ Async audit trail (JSONB snapshots)
-- ✅ Partitioned location_pings table (scalable)
-- ✅ Nakabandi vehicle log table
-- ✅ Seed data for immediate testing
-- ✅ Docker + docker-compose with health checks
+- Full JWT auth with refresh token rotation
+- Role-based access control (4 roles)
+- Patrol module with waypoints and geofence check-in
+- Operation module (Bandobast + Nakabandi unified)
+- Live GPS tracking (HTTP ping → Redis cache)
+- WebSocket live location broadcast (5s interval)
+- Real-time alert push via WebSocket
+- PDF reports (iText 8)
+- Async audit trail (JSONB snapshots)
+- Partitioned location_pings table (scalable)
+- Nakabandi vehicle log table
+- Seed data for immediate testing
+- Docker + docker-compose with health checks
 
 ### Skipped (with reasoning)
 -  **FCM/WhatsApp notifications** — Architectural hook is there (AlertService), but actual channel requires Firebase SDK setup. Logged via `log.warn()` as mock.
